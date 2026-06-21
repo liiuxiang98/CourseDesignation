@@ -13,7 +13,7 @@
 
 ## 测试情况
 
-- [ ] 本地 `mvn test` 通过
+- [ ] 本地 `pytest` 通过（接口自动化）
 - [ ] 本地 `cd frontend && npm run build` 通过
 - [ ] 如涉及页面流程，已跑 `npm run test:e2e`（可选）
 

@@ -1,10 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 import path from 'path'
 import { fileURLToPath } from 'url'
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
-
 // 本地开发：请手动启动后端(8080)和前端(5173)，E2E 只复用已有服务
 // CI 环境：自动启动 test 配置后端 + 前端
 const webServer = process.env.CI
@@ -29,7 +27,6 @@ const webServer = process.env.CI
         timeout: 60_000
       }
     ]
-
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,

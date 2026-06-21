@@ -26,20 +26,18 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run Maven tests
-        run: mvn test -B
-
-      - name: Generate Allure Report
-        if: always()
-        run: mvn allure:report -B
-
-      - name: Upload Allure Report
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          name: allure-report
-          path: target/site/allure-maven-plugin/
-          retention-days: 14
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install Python test dependencies
+        run: pip install -r tests/requirements.txt
+
+      - name: Run API tests (pytest + requests)
+        run: pytest
 
   frontend-build:
     name: Frontend Build

@@ -24,5 +24,15 @@ Thumbs.db
 # 本地配置（如有敏感信息可放这里）
 application-local.yml
 
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
 # Allure 本地工具缓存
 .allure/
+
+# JMeter 压测结果
+perf/results/
