@@ -1,0 +1,16 @@
+# 压测专用：关闭 SQL 打印与 JDBC debug，避免干扰性能结果
+spring:
+  config:
+    activate:
+      on-profile: perf
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: warn
+    com.liuxiang: info
+    org.springframework.jdbc: warn
+    org.springframework.transaction: warn

@@ -60,8 +60,9 @@ git checkout -b feature/你的功能名
 ### 2. 开发并本地自测
 
 ```powershell
-# 后端接口测试
-mvn test
+# 后端接口测试（pytest + requests）
+pip install -r tests/requirements.txt
+pytest
 
 # 前端构建（改了前端时）
 cd frontend
